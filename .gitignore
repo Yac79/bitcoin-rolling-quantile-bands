@@ -1,0 +1,11 @@
+# Local backups and temporary files
+*.backup-*.html
+_test_*.html
+_shot.html
+*.tmp
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini

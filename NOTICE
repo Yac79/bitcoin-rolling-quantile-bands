@@ -1,0 +1,13 @@
+Bitcoin Rolling Quantile Bands
+Original work created/crafted by Ya³c.
+https://github.com/Yac79
+
+This repository and its single-file application are distributed under the MIT
+License. See LICENSE.
+
+No third-party source code or libraries are bundled in the distributed HTML
+file. At runtime, the dashboard fetches public data from third-party services
+(CoinMetrics, Coinbase, Binance, CoinGecko and mempool.space), which remain
+subject to their own terms and policies. References to external models or
+services are for comparison and attribution only; no affiliation or
+endorsement is implied.
