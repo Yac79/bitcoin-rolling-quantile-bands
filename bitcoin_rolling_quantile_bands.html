@@ -2186,19 +2186,47 @@
   .about-signature a:hover { color: var(--text); text-decoration-color: currentColor; }
   .about-signature a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
   .about-support { margin: 2px 0 4px; }
+  .donation-list {
+    display: grid;
+    gap: 8px;
+    margin: 7px 0 8px;
+  }
   .donation-box {
     display: flex;
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin: 7px 0 8px;
     padding: 9px 10px;
     border: 1px solid var(--line);
     border-radius: 9px;
     background: var(--card-2);
   }
-  .donation-address {
+  .donation-meta {
     flex: 1 1 230px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .donation-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .donation-bolt {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    color: var(--halving-label);
+  }
+  .donation-address {
+    display: block;
     min-width: 0;
     color: var(--text);
     font-family: var(--mono);
@@ -2871,15 +2899,33 @@
 
       <h3 data-i18n="aboutSupportTitle">Support me</h3>
       <div class="about-support">
-        <p data-i18n="aboutSupportText">Se questa dashboard ti è utile, puoi supportare il progetto con un dono in Bitcoin:</p>
-        <div class="donation-box">
-          <code id="btcDonationAddress" class="donation-address">bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk</code>
-          <button type="button" id="copyDonationBtn" class="about-btn donation-copy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span id="copyDonationLabel" data-i18n="aboutSupportCopy">Copia indirizzo</span>
-          </button>
+        <p data-i18n="aboutSupportText">Se questa dashboard ti è utile, puoi supportare il progetto con un dono in Bitcoin o sulla Lightning Network:</p>
+        <div class="donation-list">
+          <div class="donation-box">
+            <div class="donation-meta">
+              <span class="donation-label" data-i18n="aboutSupportBtcLabel">Bitcoin (BTC)</span>
+              <code id="btcDonationAddress" class="donation-address">bc1qegh76fj6e7jew4vuvt2ga0ugmu3yzqmtxjuxnk</code>
+            </div>
+            <button type="button" id="copyDonationBtn" class="about-btn donation-copy" data-i18n-aria="aboutSupportCopyBtcAria" aria-label="Copia indirizzo Bitcoin">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyDonationLabel" data-i18n="aboutSupportCopy">Copia indirizzo</span>
+            </button>
+          </div>
+          <div class="donation-box">
+            <div class="donation-meta">
+              <span class="donation-label">
+                <svg class="donation-bolt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5L13 2z"/></svg>
+                <span data-i18n="aboutSupportLnLabel">Lightning Network</span>
+              </span>
+              <code id="lnDonationAddress" class="donation-address">albatross@cake.cash</code>
+            </div>
+            <button type="button" id="copyLnBtn" class="about-btn donation-copy" data-i18n-aria="aboutSupportCopyLnAria" aria-label="Copia indirizzo Lightning Network">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyLnLabel" data-i18n="aboutSupportCopy">Copia indirizzo</span>
+            </button>
+          </div>
         </div>
-        <p class="about-note" data-i18n="aboutSupportNote">Verifica l'indirizzo prima di inviare: i trasferimenti in Bitcoin sono irreversibili. Il sostegno è volontario e non cambia il funzionamento della dashboard.</p>
+        <p class="about-note" data-i18n="aboutSupportNote">Verifica indirizzo e rete prima di inviare: i trasferimenti sono irreversibili. Il sostegno è volontario e non cambia il funzionamento della dashboard.</p>
       </div>
     </div>
 
@@ -3175,10 +3221,14 @@
       aboutInvalidation3: 'Sovra-rappresentazione sostenuta della coda: 3 o più close sotto la linea 0,1% negli ultimi 90 (2/90 = attenzione, 3/90 = conferma).',
       aboutInvalidationNote: 'Il fair value è una mediana, non un target. Il PL floor è un trend, non un supporto garantito; il prezzo può restare sotto per periodi prolungati. Il minimo 2026 è provvisorio.',
       aboutSupportTitle: 'Support me',
-      aboutSupportText: 'Se questa dashboard ti è utile, puoi supportare il progetto con un dono in Bitcoin:',
+      aboutSupportText: 'Se questa dashboard ti è utile, puoi supportare il progetto con un dono in Bitcoin o sulla Lightning Network:',
+      aboutSupportBtcLabel: 'Bitcoin (BTC)',
+      aboutSupportLnLabel: 'Lightning Network',
       aboutSupportCopy: 'Copia indirizzo',
       aboutSupportCopied: 'Copiato ✓',
-      aboutSupportNote: 'Verifica l\'indirizzo prima di inviare: i trasferimenti in Bitcoin sono irreversibili. Il sostegno è volontario e non cambia il funzionamento della dashboard.',
+      aboutSupportCopyBtcAria: 'Copia indirizzo Bitcoin',
+      aboutSupportCopyLnAria: 'Copia indirizzo Lightning Network',
+      aboutSupportNote: 'Verifica indirizzo e rete prima di inviare: i trasferimenti sono irreversibili. Il sostegno è volontario e non cambia il funzionamento della dashboard.',
       conditionMonitorTitle: 'Stato attuale delle condizioni',
       conditionMonitorNote: 'Soglie: coda 0,1%: 1–19 close consecutivi = attenzione, 20 o più = conferma; PL floor: almeno un minimo oltre 1σ = attenzione, due o più minimi oltre 2σ = conferma; coda 90 close: 2/90 = attenzione, 3/90 o più = conferma. Con 3/3 il modello è considerato invalidato e va rivisto; l\'esito del monitor è diagnostico e non un segnale operativo.',
       conditionMonitorBacktest: 'Backtest retrospettivo 90d: 3/90 compare solo nei cluster 2015 e 2026; 4/90 mai con la calibrazione attuale.',
@@ -3490,10 +3540,14 @@
       aboutInvalidation3: 'Sustained tail over-representation: 3 or more closes below the 0.1% line in the last 90 (2/90 = warning, 3/90 = confirmation).',
       aboutInvalidationNote: 'Fair value is a median, not a target. The PL floor is a trend, not a guaranteed support; price can stay below it for extended periods. The 2026 low is provisional.',
       aboutSupportTitle: 'Support me',
-      aboutSupportText: 'If this dashboard is useful to you, you can support the project with a Bitcoin donation:',
+      aboutSupportText: 'If this dashboard is useful to you, you can support the project with a Bitcoin or Lightning Network donation:',
+      aboutSupportBtcLabel: 'Bitcoin (BTC)',
+      aboutSupportLnLabel: 'Lightning Network',
       aboutSupportCopy: 'Copy address',
       aboutSupportCopied: 'Copied ✓',
-      aboutSupportNote: 'Check the address before sending: Bitcoin transfers are irreversible. Support is voluntary and does not change how the dashboard works.',
+      aboutSupportCopyBtcAria: 'Copy Bitcoin address',
+      aboutSupportCopyLnAria: 'Copy Lightning Network address',
+      aboutSupportNote: 'Check the address and network before sending: transfers are irreversible. Support is voluntary and does not change how the dashboard works.',
       conditionMonitorTitle: 'Current condition status',
       conditionMonitorNote: 'Thresholds: 0.1% tail: 1–19 consecutive closes = warning, 20 or more = confirmation; PL floor: at least one low beyond 1σ = warning, two or more lows beyond 2σ = confirmation; 90-close tail: 2/90 = warning, 3/90 or more = confirmation. At 3/3 the model is considered invalidated and should be reviewed; the monitor outcome is diagnostic, not a trading signal.',
       conditionMonitorBacktest: '90d retrospective backtest: 3/90 occurs only in the 2015 and 2026 clusters; 4/90 never with the current calibration.',
@@ -3743,7 +3797,6 @@
     aboutReturnFocus: null,
     bannerState: 'loading',
     flashTimer: null,
-    donationCopyTimer: null,
     timers: { live: null, height: null, history: null }
   };
 
@@ -4707,6 +4760,9 @@
     el.btcDonationAddress = document.getElementById('btcDonationAddress');
     el.copyDonationBtn = document.getElementById('copyDonationBtn');
     el.copyDonationLabel = document.getElementById('copyDonationLabel');
+    el.lnDonationAddress = document.getElementById('lnDonationAddress');
+    el.copyLnBtn = document.getElementById('copyLnBtn');
+    el.copyLnLabel = document.getElementById('copyLnLabel');
     el.conditionRows = document.getElementById('conditionRows');
     el.conditionSummary = document.getElementById('conditionSummary');
     el.conditionVerdict = document.getElementById('conditionVerdict');
@@ -4997,23 +5053,8 @@
     if (el.aboutCloseTop) el.aboutCloseTop.addEventListener('click', closeAbout);
     if (el.aboutCloseBtn) el.aboutCloseBtn.addEventListener('click', closeAbout);
     if (el.aboutSpecsBtn) el.aboutSpecsBtn.addEventListener('click', goToSpecs);
-    if (el.copyDonationBtn) {
-      el.copyDonationBtn.addEventListener('click', function () {
-        var address = el.btcDonationAddress ? el.btcDonationAddress.textContent.trim() : '';
-        copyTextToClipboard(address, function (ok) {
-          if (!ok) {
-            if (el.btcDonationAddress) selectElementText(el.btcDonationAddress);
-            return;
-          }
-          if (el.copyDonationLabel) el.copyDonationLabel.textContent = t('aboutSupportCopied');
-          if (state.donationCopyTimer) clearTimeout(state.donationCopyTimer);
-          state.donationCopyTimer = setTimeout(function () {
-            state.donationCopyTimer = null;
-            if (el.copyDonationLabel) el.copyDonationLabel.textContent = t('aboutSupportCopy');
-          }, 1800);
-        });
-      });
-    }
+    bindDonationCopy(el.copyDonationBtn, el.copyDonationLabel, el.btcDonationAddress, 'aboutSupportCopyBtcAria');
+    bindDonationCopy(el.copyLnBtn, el.copyLnLabel, el.lnDonationAddress, 'aboutSupportCopyLnAria');
     if (el.tailWarningDetails) {
       el.tailWarningDetails.addEventListener('click', function () {
         openAboutAt('aboutInvalidation', el.tailWarningDetails);
@@ -5208,6 +5249,28 @@
   function closeAbout() {
     if (!el.aboutDialog || !el.aboutDialog.open) return;
     el.aboutDialog.close();
+  }
+
+  function bindDonationCopy(button, labelEl, codeEl, ariaKey) {
+    if (!button) return;
+    var timer = null;
+    button.addEventListener('click', function () {
+      var address = codeEl ? codeEl.textContent.trim() : '';
+      copyTextToClipboard(address, function (ok) {
+        if (!ok) {
+          if (codeEl) selectElementText(codeEl);
+          return;
+        }
+        if (labelEl) labelEl.textContent = t('aboutSupportCopied');
+        if (ariaKey) button.setAttribute('aria-label', t('aboutSupportCopied'));
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () {
+          timer = null;
+          if (labelEl) labelEl.textContent = t('aboutSupportCopy');
+          if (ariaKey) button.setAttribute('aria-label', t(ariaKey));
+        }, 1800);
+      });
+    });
   }
 
   function selectElementText(node) {

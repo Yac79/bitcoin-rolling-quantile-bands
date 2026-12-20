@@ -2,6 +2,13 @@
 
 All notable changes to Bitcoin Rolling Quantile Bands are documented in this file.
 
+## 1.1.0 — 2026-12-20
+
+- Added a Lightning Network support address (`albatross@cake.cash`) to Info (i) → Support me, with a lightning bolt icon and a dedicated copy button.
+- Added Bitcoin (BTC) and Lightning Network labels, independent copy feedback and specific accessible labels for both copy buttons.
+- Updated the Support note to mention checking both address and network before sending.
+- Updated README Support section, release notes and SHA-256 checksum.
+
 ## 1.0.0 — 2026-12-18
 
 - Initial public release as a single-file HTML dashboard.
