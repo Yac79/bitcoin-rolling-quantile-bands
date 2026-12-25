@@ -1,6 +1,6 @@
 # Bitcoin Rolling Quantile Bands
 
-**Bitcoin Rolling Quantile Bands V1.1.0** — a local-first Bitcoin valuation dashboard in a single HTML file.
+**Bitcoin Rolling Quantile Bands V1.1.1** — a local-first Bitcoin valuation dashboard in a single HTML file.
 
 ![Bitcoin Rolling Quantile Bands dashboard — dark theme](docs/hero-dark.png)
 
@@ -20,10 +20,10 @@ Download `bitcoin_rolling_quantile_bands.html` and open it directly in Microsoft
 
 ### SHA-256
 
-`bitcoin_rolling_quantile_bands.html` — V1.1.0:
+`bitcoin_rolling_quantile_bands.html` — V1.1.1:
 
 ```text
-328a300343647e6ec005eff0876175b53e990be6fe07c570ee86d42fece50f7d
+4cff931b3475e956e56c229d6fbf1c666f83917fcb389e599fc61271036eb495
 ```
 
 Verify the downloaded file on Windows PowerShell:
@@ -38,7 +38,7 @@ On Linux or macOS:
 sha256sum bitcoin_rolling_quantile_bands.html
 ```
 
-The release asset and the HTML file in this repository are the same file and share the SHA-256 above. The same checksum is included in `SHA256SUMS.txt` and in the V1.1.0 release notes.
+The release asset and the HTML file in this repository are the same file and share the SHA-256 above. The same checksum is included in `SHA256SUMS.txt` and in the V1.1.1 release notes.
 
 ## Screenshots
 
@@ -78,7 +78,7 @@ The release asset and the HTML file in this repository are the same file and sha
 
 ## Browser support
 
-Verified on V1.1.0:
+Verified on V1.1.1:
 
 - Microsoft Edge 159 (Windows) — desktop rendering at 1440 px and responsive layout at 320 px;
 - Chromium-based browsers are recommended.

@@ -2,6 +2,11 @@
 
 All notable changes to Bitcoin Rolling Quantile Bands are documented in this file.
 
+## 1.1.1 — 2026-12-25
+
+- Added a note in Info (i) → invalidation monitor clarifying the difference between the consecutive-close condition below the 0.1% line and the rolling 90-close tail condition.
+- Clarified that the 0/3, 1/3, 2/3, 3/3 aggregation counts confirmed conditions only, so a price recovery resets consecutive closes but not older closes still inside the 90-close window.
+
 ## 1.1.0 — 2026-12-20
 
 - Added a Lightning Network support address (`albatross@cake.cash`) to Info (i) → Support me, with a lightning bolt icon and a dedicated copy button.

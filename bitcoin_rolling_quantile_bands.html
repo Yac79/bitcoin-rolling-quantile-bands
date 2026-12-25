@@ -2116,6 +2116,14 @@
   .condition-verdict.watch { color: var(--warn); }
   .condition-verdict.stress { color: var(--stress); }
   .condition-verdict.yes { color: var(--down); }
+  .condition-window-note {
+    margin: 8px 0 0;
+    padding-top: 7px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9.5px;
+    line-height: 1.45;
+  }
   .condition-note {
     margin: 8px 0 0;
     padding-top: 7px;
@@ -2892,6 +2900,7 @@
           </div>
           <div class="condition-detail" id="conditionMarketDetail">—</div>
         </div>
+        <p class="condition-window-note" data-i18n="conditionWindowNote">Le condizioni sui close consecutivi e sulla coda 90 close misurano cose diverse: la prima guarda solo la sequenza finale di close sotto la linea 0,1%, quindi un recupero del prezzo la riporta a OK; la seconda guarda tutti gli ultimi 90 close, quindi anche dopo il recupero le chiusure ancora nella finestra mantengono la condizione confermata finché il conteggio non scende sotto 3/90. Il totale (0/3, 1/3, 2/3, 3/3) conta solo le condizioni confermate.</p>
         <p class="condition-note" data-i18n="conditionMonitorNote">Soglie: coda 0,1%: 1–19 close consecutivi = attenzione, 20 o più = conferma; PL floor: almeno un minimo oltre 1σ = attenzione, due o più minimi oltre 2σ = conferma; coda 90 close: 2/90 = attenzione, 3/90 o più = conferma. Con 3/3 il modello è considerato invalidato e va rivisto; l'esito del monitor è diagnostico e non un segnale operativo.</p>
         <p class="condition-backtest" data-i18n="conditionMonitorBacktest">Backtest retrospettivo 90d: 3/90 compare solo nei cluster 2015 e 2026; 4/90 mai con la calibrazione attuale.</p>
       </div>
@@ -3230,6 +3239,7 @@
       aboutSupportCopyLnAria: 'Copia indirizzo Lightning Network',
       aboutSupportNote: 'Verifica indirizzo e rete prima di inviare: i trasferimenti sono irreversibili. Il sostegno è volontario e non cambia il funzionamento della dashboard.',
       conditionMonitorTitle: 'Stato attuale delle condizioni',
+      conditionWindowNote: 'Le condizioni sui close consecutivi e sulla coda 90 close misurano cose diverse: la prima guarda solo la sequenza finale di close sotto la linea 0,1%, quindi un recupero del prezzo la riporta a OK; la seconda guarda tutti gli ultimi 90 close, quindi anche dopo il recupero le chiusure ancora nella finestra mantengono la condizione confermata finché il conteggio non scende sotto 3/90. Il totale (0/3, 1/3, 2/3, 3/3) conta solo le condizioni confermate.',
       conditionMonitorNote: 'Soglie: coda 0,1%: 1–19 close consecutivi = attenzione, 20 o più = conferma; PL floor: almeno un minimo oltre 1σ = attenzione, due o più minimi oltre 2σ = conferma; coda 90 close: 2/90 = attenzione, 3/90 o più = conferma. Con 3/3 il modello è considerato invalidato e va rivisto; l\'esito del monitor è diagnostico e non un segnale operativo.',
       conditionMonitorBacktest: 'Backtest retrospettivo 90d: 3/90 compare solo nei cluster 2015 e 2026; 4/90 mai con la calibrazione attuale.',
       conditionTailLabel: 'Close sotto 0,1%',
@@ -3549,6 +3559,7 @@
       aboutSupportCopyLnAria: 'Copy Lightning Network address',
       aboutSupportNote: 'Check the address and network before sending: transfers are irreversible. Support is voluntary and does not change how the dashboard works.',
       conditionMonitorTitle: 'Current condition status',
+      conditionWindowNote: 'The consecutive-close condition and the 90-close tail condition measure different things: the first looks only at the latest run of closes below the 0.1% line, so a price recovery returns it to OK; the second looks at all of the last 90 closes, so even after a recovery, closes still inside the window keep the condition confirmed until the count drops below 3/90. The total (0/3, 1/3, 2/3, 3/3) counts confirmed conditions only.',
       conditionMonitorNote: 'Thresholds: 0.1% tail: 1–19 consecutive closes = warning, 20 or more = confirmation; PL floor: at least one low beyond 1σ = warning, two or more lows beyond 2σ = confirmation; 90-close tail: 2/90 = warning, 3/90 or more = confirmation. At 3/3 the model is considered invalidated and should be reviewed; the monitor outcome is diagnostic, not a trading signal.',
       conditionMonitorBacktest: '90d retrospective backtest: 3/90 occurs only in the 2015 and 2026 clusters; 4/90 never with the current calibration.',
       conditionTailLabel: 'Closes below 0.1%',
