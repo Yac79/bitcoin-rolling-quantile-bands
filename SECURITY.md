@@ -4,7 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| 1.1.1 | Yes |
+| 1.2.0 | Yes |
 | Earlier versions | No |
 
 ## Reporting a vulnerability

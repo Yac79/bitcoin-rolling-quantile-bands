@@ -1,6 +1,6 @@
 # Bitcoin Rolling Quantile Bands
 
-**Bitcoin Rolling Quantile Bands V1.1.1** — a local-first Bitcoin valuation dashboard in a single HTML file.
+**Bitcoin Rolling Quantile Bands V1.2.0** — a local-first Bitcoin valuation dashboard in a single HTML file.
 
 ![Bitcoin Rolling Quantile Bands dashboard — dark theme](docs/hero-dark.png)
 
@@ -20,10 +20,10 @@ Download `bitcoin_rolling_quantile_bands.html` and open it directly in Microsoft
 
 ### SHA-256
 
-`bitcoin_rolling_quantile_bands.html` — V1.1.1:
+`bitcoin_rolling_quantile_bands.html` — V1.2.0:
 
 ```text
-4cff931b3475e956e56c229d6fbf1c666f83917fcb389e599fc61271036eb495
+99afabfa9aff18129db696072ca3de2cbb3863ca8a0db2cb4bf54a5e364b8f2a
 ```
 
 Verify the downloaded file on Windows PowerShell:
@@ -38,7 +38,7 @@ On Linux or macOS:
 sha256sum bitcoin_rolling_quantile_bands.html
 ```
 
-The release asset and the HTML file in this repository are the same file and share the SHA-256 above. The same checksum is included in `SHA256SUMS.txt` and in the V1.1.1 release notes.
+The release asset and the HTML file in this repository are the same file and share the SHA-256 above. The same checksum is included in `SHA256SUMS.txt` and in the V1.2.0 release notes.
 
 ## Screenshots
 
@@ -54,7 +54,7 @@ The release asset and the HTML file in this repository are the same file and sha
 
 - **Rolling quantile model**: 5th-percentile anchor regression with a power-law form in protocol time (block height), expanding window over daily closes.
 - **Fair value**: 50th-percentile line and five empirical percentile bands (0.1–15, 15–50, 50–75, 75–95, 95–99.9).
-- **Live BTC price**: USD price with 24-hour change and automatic fallback across Coinbase, Binance and CoinGecko.
+- **Live BTC price**: USD price with 24-hour change and automatic fallback across Coinbase, Binance and CoinGecko. The chart's live-price marker shows the extended price with two decimals instead of a compact `$xxK` label.
 - **Protocol strip**: block height, epoch and subsidy, issued supply, annual issuance and estimated next halving date.
 - **Invalidation monitor**: three model-internal conditions — consecutive closes below the 0.1% line, cycle lows versus the PL floor, and 90-close tail breadth — aggregated into four states: normal, under watch, stress confirmed, invalidation confirmed. A persistent banner and the Info panel show the three condition chips and the legend.
 - **Experimental overlays**:
@@ -78,7 +78,7 @@ The release asset and the HTML file in this repository are the same file and sha
 
 ## Browser support
 
-Verified on V1.1.1:
+Verified on V1.2.0:
 
 - Microsoft Edge 159 (Windows) — desktop rendering at 1440 px and responsive layout at 320 px;
 - Chromium-based browsers are recommended.
@@ -93,7 +93,7 @@ Firefox and Safari were not explicitly tested. Other modern browsers with Canvas
 - Drag or use the mouse wheel / pinch to pan and zoom the chart; double-click for quick zoom.
 - With the chart focused, use the arrow keys to pan, `+` / `-` to zoom, and `F` or `0` to fit.
 - Click a band chip to show or hide that percentile band.
-- Open the **Info (i)** panel for the full model description, fit notes, data and privacy notes, overlay explanations, invalidation rules, statistical limits and the Support section.
+- Open the **Info (i)** panel for the full model description, fit notes, data and privacy notes, overlay explanations, invalidation rules, statistical limits and the Support section. The panel header shows the current application version.
 
 ## Limitations
 

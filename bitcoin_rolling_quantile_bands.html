@@ -1895,6 +1895,27 @@
     font-size: 10.5px;
     line-height: 1.4;
   }
+  .about-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 8px 0 0;
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card-2);
+    color: var(--muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: .06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .about-version b {
+    color: var(--text);
+    font-weight: 850;
+    letter-spacing: .04em;
+  }
   .about-close {
     display: inline-flex;
     align-items: center;
@@ -2756,6 +2777,7 @@
         <div class="about-kicker" data-i18n="aboutKicker">Informazioni sul modello</div>
         <h2 id="aboutTitle" data-i18n="aboutTitle">Cos'è Bitcoin Rolling Quantile Bands (versione rolling)</h2>
         <p class="about-sub" data-i18n="aboutSub">Modello quantile rolling indipendente di Ya³c</p>
+        <p class="about-version"><span data-i18n="aboutVersionLabel">Versione</span><b id="aboutVersionNumber">1.2.0</b></p>
       </div>
       <button type="button" id="aboutCloseTop" class="about-close" aria-label="Chiudi" data-i18n-aria="aboutClose">
         <span aria-hidden="true">×</span>
@@ -3309,6 +3331,7 @@
       aboutAria: 'Informazioni sul modello',
       aboutKicker: 'Informazioni sul modello',
       aboutTitle: 'Cos\'è Bitcoin Rolling Quantile Bands (versione rolling)',
+      aboutVersionLabel: 'Versione',
       aboutSub: 'Modello quantile rolling indipendente di Ya³c',
       aboutIntro: 'Questa dashboard implementa una versione rolling del modello: il fit si aggiorna con i nuovi close giornalieri.',
       aboutNonAffiliation: 'Progetto indipendente: non affiliato, approvato o sponsorizzato da Santostasi o da altri autori e progetti esterni.',
@@ -3629,6 +3652,7 @@
       aboutAria: 'Model information',
       aboutKicker: 'About the model',
       aboutTitle: 'What is Bitcoin Rolling Quantile Bands (rolling version)',
+      aboutVersionLabel: 'Version',
       aboutSub: 'Independent rolling quantile model by Ya³c',
       aboutIntro: 'This dashboard implements a rolling version of the model: the fit updates with new daily closes.',
       aboutNonAffiliation: 'Independent project: not affiliated with, endorsed or sponsored by Santostasi or other external authors and projects.',
@@ -7163,7 +7187,7 @@
     ctx.fillStyle = p.today;
     ctx.fill();
 
-    var label = fmtMoneyCompact(state.live.price);
+    var label = fmtMoney(state.live.price, 2);
     ctx.save();
     ctx.font = '800 9px ' + CHART_FONT;
     var tw = ctx.measureText(label).width;

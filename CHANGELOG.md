@@ -2,6 +2,12 @@
 
 All notable changes to Bitcoin Rolling Quantile Bands are documented in this file.
 
+## 1.2.0 — 2026-12-29
+
+- The live "today" price marker on the chart now shows the extended price with two decimals (for example `$48,558.60`) instead of the compact rounded `$xxK` label.
+- Added an application version badge (`Version 1.2.0` / `Versione 1.2.0`) in the Info (i) panel header.
+- Updated README, release notes and SHA-256 checksum.
+
 ## 1.1.1 — 2026-12-25
 
 - Added a note in Info (i) → invalidation monitor clarifying the difference between the consecutive-close condition below the 0.1% line and the rolling 90-close tail condition.
